@@ -51,7 +51,12 @@ implementation progresses; the development journal in
 - [x] Documentation: standards coverage, limitations, release verification
 - [x] v0.1.0
 
-## After v0.1.0
+## Milestone 6 – v0.2.0
+
+- [x] Hosted mail provider detection and DKIM selector auditing (MX and SPF includes)
+- [x] v0.2.0
+
+## After v0.2.0
 
 - [ ] ARC signature verification (RFC 8617)
 - [ ] Optional DNSSEC-validating resolver mode (AD bit checks)

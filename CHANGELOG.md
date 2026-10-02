@@ -7,6 +7,8 @@ JSON `schema_version` are part of the public interface.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-10-02
+
 ### Added
 
 - `domain` command: without `--dkim-selector`, hosted mail providers are
