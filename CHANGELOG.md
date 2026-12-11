@@ -7,6 +7,20 @@ JSON `schema_version` are part of the public interface.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-11
+
+### Changed
+
+- Dependencies and Go toolchain updated: golang.org/x/net v0.62.0 =>
+  v0.65.0, spf13/pflag v1.1.0, toolchain go1.27.5. CI pins updated:
+  govulncheck v1.11.0, osv-scanner v2.7.1, staticcheck v0.8.2, gosec v2.30.0,
+  sigstore/cosign-installer v4.1.4 with cosign v3.1.6,
+  anchore/sbom-action download-syft v0.24.4.
+
+### Security
+
+- govulncheck v1.11.0 and OSV-Scanner v2.7.1 report no vulnerabilities.
+
 ## [0.2.0] - 2026-10-02
 
 ### Added
