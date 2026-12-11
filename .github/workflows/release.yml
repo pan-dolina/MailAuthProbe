@@ -190,9 +190,23 @@ jobs:
       - name: Sign checksums, archives and SBOMs (keyless)
         run: |
           cd dist
-          for f in SHA256SUMS *.tar.gz *.zip *.spdx.json *.cdx.json; do
-            cosign sign-blob --yes --bundle "$f.sigstore.json" "$f"
+          for attempt in 1 2 3 4 5; do
+            ok=1
+            for f in SHA256SUMS *.tar.gz *.zip *.spdx.json *.cdx.json; do
+              if ! cosign sign-blob --yes --bundle "$f.sigstore.json" "$f"; then
+                ok=0
+                break
+              fi
+            done
+            if [ "$ok" = 1 ]; then
+              echo "signed all artifacts on attempt $attempt"
+              exit 0
+            fi
+            echo "signing attempt $attempt failed (transparency log upload?); backing off" >&2
+            sleep $((attempt * 20))
           done
+          echo "signing failed after 5 attempts" >&2
+          exit 1
 
       - name: Attest build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
