@@ -33,7 +33,7 @@ Download an archive for your platform from the
 [releases page](https://github.com/pan-dolina/MailAuthProbe/releases),
 verify it (see [release verification](docs/release-verification.md)) and put
 the `mailauthprobe` binary on your `PATH`. Release binaries are available for
-Linux (amd64, arm64), macOS (amd64, arm64) and Windows (amd64).
+Linux (amd64, arm64) and macOS (amd64, arm64).
 
 To build from source (Go 1.26 or newer):
 

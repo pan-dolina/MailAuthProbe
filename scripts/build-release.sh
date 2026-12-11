@@ -30,7 +30,7 @@ export GOENV=off GOAMD64=v1 GOARM64=v8.0 GOEXPERIMENT=
 echo "toolchain: $(go version)"
 DATE="$(git log -1 --format=%cI)"
 VERSION="${VERSION:-$(git describe --tags --exact-match 2>/dev/null || echo "v0.0.0-${COMMIT:0:12}")}"
-TARGETS="${TARGETS:-linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64}"
+TARGETS="${TARGETS:-linux/amd64 linux/arm64 darwin/amd64 darwin/arm64}"
 
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   echo "warning: working tree has uncommitted changes; the build is not reproducible from the commit" >&2

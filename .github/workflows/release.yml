@@ -62,7 +62,7 @@ jobs:
         run: |
           scripts/sbom.sh dist
           mkdir -p "$RUNNER_TEMP/extract"
-          for archive in dist/*.tar.gz dist/*.zip; do
+          for archive in dist/*.tar.gz; do
             name="$(basename "$archive")"
             name="${name%.tar.gz}"
             name="${name%.zip}"
@@ -101,8 +101,6 @@ jobs:
             artifact: darwin_arm64
           - runner: macos-15-intel
             artifact: darwin_amd64
-          - runner: windows-latest
-            artifact: windows_amd64
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
     steps:
@@ -192,7 +190,7 @@ jobs:
           cd dist
           for attempt in 1 2 3 4 5; do
             ok=1
-            for f in SHA256SUMS *.tar.gz *.zip *.spdx.json *.cdx.json; do
+            for f in SHA256SUMS *.tar.gz *.spdx.json *.cdx.json; do
               if ! cosign sign-blob --yes --bundle "$f.sigstore.json" "$f"; then
                 ok=0
                 break
@@ -213,7 +211,6 @@ jobs:
         with:
           subject-path: |
             dist/*.tar.gz
-            dist/*.zip
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
