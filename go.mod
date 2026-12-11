@@ -2,14 +2,14 @@ module github.com/pan-dolina/mailauthprobe
 
 go 1.26.0
 
-toolchain go1.27.1
+toolchain go1.27.5
 
 require (
 	github.com/spf13/cobra v1.10.2
-	golang.org/x/net v0.62.0
+	golang.org/x/net v0.65.0
 )
 
 require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
-	github.com/spf13/pflag v1.0.9 // indirect
+	github.com/spf13/pflag v1.1.0 // indirect
 )
