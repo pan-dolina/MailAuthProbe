@@ -181,7 +181,8 @@ func TestCatalogDocumented(t *testing.T) {
 	if err != nil {
 		t.Fatalf("%v (run: go test ./internal/findings -update)", err)
 	}
-	if string(got) != want {
+	// Tolerate CRLF in case the checkout was not normalised (Windows).
+	if strings.ReplaceAll(string(got), "\r\n", "\n") != want {
 		t.Errorf("docs/findings.md is out of date; run: go test ./internal/findings -update")
 	}
 }

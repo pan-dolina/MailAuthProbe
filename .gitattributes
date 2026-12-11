@@ -1,3 +1,8 @@
-# Message fixtures are byte-exact inputs for DKIM verification.
-testdata/** -text
-*.go text eol=lf
+# All text files keep LF line endings on every platform, so byte-exact
+# tests (message fixtures, golden files, generated docs) also pass on
+# Windows checkouts.
+* text=auto eol=lf
+
+# Test fixtures are byte-exact inputs for DKIM verification and fuzz seed
+# corpora; never convert them.
+**/testdata/** -text
